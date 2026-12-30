@@ -227,10 +227,6 @@ function Beranda({ katAktif, setKatAktif, onCari, onVideo, onBahan }: {
                 <img src={`/video/lapak-${i + 1}.jpg`} alt="" />
                 <span>lapak.{pasar[i].toLowerCase().replaceAll(' ', '')}</span>
               </span>
-              <span className="reels-mini-rel" aria-hidden="true">
-                <span><Svg d="M6 8h15l-1.5 12.5a1 1 0 0 1-1 .5h-11a1 1 0 0 1-1-.5L5 8Z M8.5 11V6.5a3.5 3.5 0 0 1 7 0V11" ukuran={20} /></span>
-                <span><Svg d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4c-1.5 0-3-.4-4.2-1.1L3 20l1.2-5.2A8.4 8.4 0 1 1 21 11.5Z" ukuran={20} /></span>
-              </span>
               <span className="kartu-isi">
                 <b>{b.nama}</b>
                 <span>{rupiah(hargaDi(b, pasar[i]))}/kg</span>

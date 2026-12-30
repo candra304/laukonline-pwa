@@ -257,3 +257,5 @@ input.isian{width:100%;height:48px;border:1.5px solid var(--garis);border-radius
 .kartu-isi small{color:rgba(255,255,255,.9)}
 .ket{bottom:92px;right:76px}
 .caption-lapak b{display:block}
+.kartu-isi{right:0}
+.reels-mini-atas{right:7px}
