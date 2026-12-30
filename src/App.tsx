@@ -118,7 +118,7 @@ export default function App() {
       </div>
 
       {nav.layar !== 'bayar' && (
-        <nav className={`menu${nav.layar === 'keranjang' ? ' menu-atas' : ''}${nav.layar === 'video' ? ' menu-reels' : ''}`} aria-label="Menu utama">
+        <nav className={`menu${nav.layar === 'keranjang' ? ' menu-atas' : ''}`} aria-label="Menu utama">
           {MENU.map((m) => (
             <button key={m.nama} type="button" className={nav.layar === m.layar ? 'aktif' : ''}
               aria-label={m.nama} aria-current={nav.layar === m.layar ? 'page' : undefined}
@@ -288,8 +288,6 @@ function Video({ awal, onKembali, onChat, onLapak }: {
 }) {
   const relRef = useRef<HTMLDivElement>(null)
   const tekan = useRef<{ x: number; y: number } | null>(null)
-  const [suka, setSuka] = useState<Record<number, boolean>>({})
-  const [simpan, setSimpan] = useState<Record<number, boolean>>({})
   useLayoutEffect(() => {
     const el = relRef.current
     if (el) el.scrollTop = awal * el.clientHeight
@@ -298,7 +296,7 @@ function Video({ awal, onKembali, onChat, onLapak }: {
   return (
     <div className="aliran-rel" ref={relRef}>
       {pasar.map((p, i) => (
-          <section key={p} className="satu" aria-label={`Reels lapak Pasar ${p}`}
+          <section key={p} className="satu" aria-label={`Video lapak Pasar ${p}, ketuk untuk lihat lapak`}
             onPointerDown={(e) => { tekan.current = { x: e.clientX, y: e.clientY } }}
             onClick={(e) => {
               const t = tekan.current; tekan.current = null
@@ -306,56 +304,28 @@ function Video({ awal, onKembali, onChat, onLapak }: {
               onLapak(p, false)
             }}>
             <VideoDemo src={`/video/aliran-${i + 1}.mp4`} poster={`/video/aliran-${i + 1}.jpg`} kelas="video-aliran" />
-            <div className="reels-atas">
+            <div className="atas">
               <button type="button" className="kembali" aria-label="Kembali"
                 onClick={(e) => { e.stopPropagation(); onKembali() }}>
                 <Svg d="m15 18-6-6 6-6" ukuran={22} />
               </button>
-              <div className="reels-tab" aria-hidden="true"><span>Mengikuti</span><b>Untukmu</b></div>
-              <span className="reels-kamera" aria-hidden="true"><Svg d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2Z" ukuran={24} /><circle cx="12" cy="13" r="4" fill="none" stroke="currentColor" strokeWidth="2" /></span>
-            </div>
-            <div className="reels-rel">
-              <button type="button" className="reels-avatar" aria-label={`Profil lapak Pasar ${p}`}
-                onClick={(e) => { e.stopPropagation(); onLapak(p, false) }}>
-                <img src={`/video/lapak-${i + 1}.jpg`} alt="" /><i>+</i>
-              </button>
-              <button type="button" className={`reels-aksi ${suka[i] ? 'aktif' : ''}`} aria-label="Suka"
-                onClick={(e) => { e.stopPropagation(); setSuka((v) => ({ ...v, [i]: !v[i] })) }}>
-                <Svg d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z" ukuran={30} />
-                <small>{suka[i] ? '1.281' : '1.280'}</small>
-              </button>
-              <button type="button" className="reels-aksi" aria-label="Komentar, chat admin"
-                onClick={(e) => { e.stopPropagation(); onChat(p) }}>
-                <Svg d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4c-1.5 0-3-.4-4.2-1.1L3 20l1.2-5.2A8.4 8.4 0 1 1 21 11.5Z" ukuran={30} />
-                <small>84</small>
-              </button>
-              <button type="button" className="reels-aksi" aria-label={`Beli di lapak Pasar ${p}`}
-                onClick={(e) => { e.stopPropagation(); onLapak(p, true) }}>
-                <Svg d="M6 8h15l-1.5 12.5a1 1 0 0 1-1 .5h-11a1 1 0 0 1-1-.5L5 8Z M8.5 11V6.5a3.5 3.5 0 0 1 7 0V11" ukuran={30} />
-                <small>Beli</small>
-              </button>
-              <button type="button" className={`reels-aksi ${simpan[i] ? 'aktif-simpan' : ''}`} aria-label="Simpan"
-                onClick={(e) => { e.stopPropagation(); setSimpan((v) => ({ ...v, [i]: !v[i] })) }}>
-                <Svg d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z" ukuran={28} />
-                <small>Simpan</small>
-              </button>
-              <button type="button" className="reels-aksi" aria-label="Bagikan"
-                onClick={(e) => { e.stopPropagation(); navigator.share?.({ title: 'LaukOnline', text: `Lapak Pasar ${p} di LaukOnline`, url: location.href }).catch(() => {}) }}>
-                <Svg d="m22 2-7 20-4-9-9-4Z M22 2 11 13" ukuran={28} />
-                <small>Bagikan</small>
-              </button>
+              <h1>Video lapak</h1>
             </div>
             <div className="ket">
               <button type="button" className="caption-lapak" aria-label={`Lihat profil lapak Pasar ${p}`}
                 onClick={(e) => { e.stopPropagation(); onLapak(p, false) }}>
-                <b>lapak.{p.toLowerCase().replaceAll(' ', '')} <span className="reels-ikuti">Ikuti</span></b>
-                <span>Lauk segar hari ini di Pasar {p}. Pilih lapaknya, kami belanjakan. #laukpontianak #pasar{p.toLowerCase().replaceAll(' ', '')}</span>
-              </button>
-              <button type="button" className="reels-produk" onClick={(e) => { e.stopPropagation(); onLapak(p, true) }}>
-                <img src={`/video/bahan-udang.jpg`} alt="" /><span>Lihat bahan di lapak ini</span><Svg d="m9 18 6-6-6-6" ukuran={16} />
+                <b>Lapak hari ini · Pasar {p}</b>
+                <span>Ikan dan lauk harian. Harga akhir dikonfirmasi penjual.</span>
               </button>
             </div>
-            <div className="reels-progres" aria-hidden="true"><i /></div>
+            <button type="button" className="tas-beli" aria-label={`Beli di Lapak Pasar ${p}`}
+              onClick={(e) => { e.stopPropagation(); onLapak(p, true) }}>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 8h15l-1.5 12.5a1 1 0 0 1-1 .5h-11a1 1 0 0 1-1-.5L5 8Z" /><path d="M8.5 11V6.5a3.5 3.5 0 0 1 7 0V11" /></svg>
+            </button>
+            <button type="button" className="chat-admin" aria-label="Chat Admin"
+              onClick={(e) => { e.stopPropagation(); onChat(p) }}>
+              <svg className="ikon-wa" viewBox="0 0 24 24" aria-hidden="true"><path className="wa-gelembung" d="M12 2.6a9.4 9.4 0 0 0-8.1 14.1L2.6 21.4l4.8-1.3A9.4 9.4 0 1 0 12 2.6Z" /><path className="wa-telepon" transform="translate(4.7 4.7) scale(.61)" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z" /></svg>
+            </button>
           </section>
       ))}
     </div>
