@@ -1,0 +1,18 @@
+# LaukOnline
+
+> LaukOnline adalah jasa belanja dan jastip pasar Pontianak untuk ikan segar, udang segar, seafood segar, ayam dan daging sapi. Pembeli memilih lapak dari pasar besar Pontianak. Selama preview, foto, lapak, stok, dan harga adalah contoh; harga akhir dikonfirmasi penjual. Alamat usaha, telepon resmi, jam layanan, dan tarif resmi belum diumumkan.
+
+## Halaman utama
+- [Beranda](/): jasa belanja lauk dan seafood pasar Pontianak
+- [Harga hari ini](/harga-hari-ini/): harga ikan pasar Pontianak hari ini berlabel contoh bertanggal 30 Desember 2026
+- [Cara kerja](/cara-kerja/): langkah memilih pasar, lapak, timbangan, dan komentar permintaan
+- [Area antar](/area-antar/): rencana area antar Kota Pontianak dan batas data yang belum ditetapkan
+- [Kategori](/kategori/): ikan, udang, seafood, ayam dan daging sapi
+- [Fakta](/fakta/): fakta layanan dan pasar yang direncanakan
+- [FAQ](/faq/): pertanyaan yang sering diajukan
+- [Tentang](/tentang/): tentang belanja lauk online Pontianak lewat LaukOnline
+
+## Kategori lauk
+- [Ikan segar Pontianak](/kategori/ikan-segar/): tongkol, kembung, kakap, nila, patin, dan salmon fillet contoh
+- [Udang dan seafood segar Pontianak](/kategori/udang-seafood/): udang vaname, cumi, kepiting bakau, dan kerang hijau contoh
+- [Ayam dan daging sapi](/kategori/ayam-daging/): ayam potong, daging sapi contoh
