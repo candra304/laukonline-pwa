@@ -210,3 +210,24 @@ input.isian{width:100%;height:48px;border:1.5px solid var(--garis);border-radius
 .baris-lapak-bahan span{flex:1;min-width:0}.baris-lapak-bahan b{display:block;font-size:15px}
 .baris-lapak-bahan small{display:block;color:var(--abu);font-size:12px;margin-top:2px}
 .baris-lapak-bahan strong{color:var(--tua);white-space:nowrap;font-size:14px}
+
+/* Frame Reels ala aplikasi sosmed */
+.reels-atas{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;align-items:center;gap:8px;padding:14px 14px 8px;color:#fff}
+.reels-tab{flex:1;display:flex;justify-content:center;gap:18px;font-size:16px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.reels-tab span{opacity:.75}.reels-tab b{border-bottom:2.5px solid #fff;padding-bottom:3px}
+.reels-kamera{width:44px;height:44px;display:grid;place-items:center;filter:drop-shadow(0 1px 6px rgba(0,0,0,.6))}
+.reels-rel{position:absolute;right:8px;bottom:96px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:16px}
+.reels-avatar{position:relative;width:48px;height:48px;border:2px solid #fff;border-radius:50%;padding:0;background:#123524;overflow:visible}
+.reels-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.reels-avatar i{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);width:18px;height:18px;border-radius:50%;background:#ff2e63;color:#fff;font-style:normal;font-weight:800;font-size:14px;line-height:18px}
+.reels-aksi{border:0;background:transparent;color:#fff;display:flex;flex-direction:column;align-items:center;gap:2px;padding:2px;min-width:48px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.55))}
+.reels-aksi small{font-size:12px;font-weight:700}
+.reels-aksi:active{transform:scale(.92)}
+.reels-aksi.aktif{color:#ff2e63}.reels-aksi.aktif svg path{fill:#ff2e63}
+.reels-aksi.aktif-simpan{color:#ffc400}.reels-aksi.aktif-simpan svg path{fill:#ffc400}
+.reels-ikuti{display:inline-block;margin-left:6px;border:1.5px solid rgba(255,255,255,.85);border-radius:8px;padding:1px 9px;font-size:13px;vertical-align:2px}
+.reels-produk{margin-top:10px;display:flex;align-items:center;gap:9px;border:0;border-radius:12px;background:rgba(0,0,0,.45);color:#fff;padding:6px 12px 6px 6px;font-size:14px;font-weight:700;backdrop-filter:blur(6px)}
+.reels-produk img{width:34px;height:34px;border-radius:8px;object-fit:cover}
+.reels-progres{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.25);z-index:3}
+.reels-progres i{display:block;height:100%;width:38%;background:#fff;border-radius:99px}
+.ket{bottom:26px;right:72px}
