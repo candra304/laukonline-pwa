@@ -231,3 +231,7 @@ input.isian{width:100%;height:48px;border:1.5px solid var(--garis);border-radius
 .reels-progres{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.25);z-index:3}
 .reels-progres i{display:block;height:100%;width:38%;background:#fff;border-radius:99px}
 .ket{bottom:26px;right:72px}
+.ket{bottom:104px}
+.reels-rel{bottom:150px}
+.reels-ikuti{width:auto}
+.caption-lapak b{display:flex;align-items:center;gap:8px}
