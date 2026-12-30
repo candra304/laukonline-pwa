@@ -1,4 +1,4 @@
-const CACHE = 'laukonline-v2'
+const CACHE = 'laukonline-v3'
 const ASSETS = ['/', '/index.html', '/manifest.webmanifest', '/robots.txt', '/sitemap.xml', '/llms.txt', '/fakta/', '/harga-hari-ini/', '/cara-kerja/', '/area-antar/', '/kategori/', '/kategori/ikan-segar/', '/kategori/udang-seafood/', '/kategori/ayam-daging/', '/faq/', '/tentang/', '/img/laukonline-icon.jpg', '/img/laukonline-logo.jpg', '/img/laukonline-wordmark.jpg']
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting())) })
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())) })
