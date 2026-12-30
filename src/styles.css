@@ -241,3 +241,17 @@ input.isian{width:100%;height:48px;border:1.5px solid var(--garis);border-radius
 .menu-reels svg{width:27px;height:27px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
 .ket{bottom:78px}
 .reels-rel{bottom:118px}
+
+/* Kartu Reels 3 di beranda ala sosmed */
+.kartu-lapak{position:relative;border-radius:14px;overflow:hidden;background:#0c1a10;color:#fff}
+.kartu-lapak .video-lapak{display:block;position:relative}
+.kartu-lapak .video-lapak::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.38),transparent 32%,transparent 52%,rgba(0,0,0,.72));pointer-events:none}
+.kartu-lapak .label-video{display:none}
+.reels-mini-atas{position:absolute;top:7px;left:7px;right:34px;z-index:2;display:flex;align-items:center;gap:5px;color:#fff;font-size:11px;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.7);white-space:nowrap;overflow:hidden}
+.reels-mini-atas img{width:22px;height:22px;aspect-ratio:1;border:1.5px solid #fff;border-radius:50%;object-fit:cover;flex:0 0 auto}
+.reels-mini-rel{position:absolute;right:5px;bottom:64px;z-index:2;display:flex;flex-direction:column;gap:10px;color:#fff;filter:drop-shadow(0 2px 5px rgba(0,0,0,.6))}
+.reels-mini-rel>span{display:flex;flex-direction:column;align-items:center;gap:1px}
+.reels-mini-rel small{font-size:9px;font-weight:700}
+.kartu-isi{position:absolute;left:0;right:34px;bottom:0;z-index:2;height:auto;padding:8px;color:#fff;text-shadow:0 1px 7px rgba(0,0,0,.75)}
+.kartu-isi span{color:#b7f26d}
+.kartu-isi small{color:rgba(255,255,255,.9)}
