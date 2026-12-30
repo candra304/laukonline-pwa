@@ -118,7 +118,7 @@ export default function App() {
       </div>
 
       {nav.layar !== 'bayar' && (
-        <nav className={`menu${nav.layar === 'keranjang' ? ' menu-atas' : ''}`} aria-label="Menu utama">
+        <nav className={`menu${nav.layar === 'keranjang' ? ' menu-atas' : ''}${nav.layar === 'video' ? ' menu-reels' : ''}`} aria-label="Menu utama">
           {MENU.map((m) => (
             <button key={m.nama} type="button" className={nav.layar === m.layar ? 'aktif' : ''}
               aria-label={m.nama} aria-current={nav.layar === m.layar ? 'page' : undefined}
