@@ -228,9 +228,8 @@ function Beranda({ katAktif, setKatAktif, onCari, onVideo, onBahan }: {
                 <span>lapak.{pasar[i].toLowerCase().replaceAll(' ', '')}</span>
               </span>
               <span className="reels-mini-rel" aria-hidden="true">
-                <span><Svg d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z" ukuran={20} /><small>1,2rb</small></span>
-                <span><Svg d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4c-1.5 0-3-.4-4.2-1.1L3 20l1.2-5.2A8.4 8.4 0 1 1 21 11.5Z" ukuran={20} /><small>84</small></span>
-                <span><Svg d="m22 2-7 20-4-9-9-4Z M22 2 11 13" ukuran={19} /><small>Bagikan</small></span>
+                <span><Svg d="M6 8h15l-1.5 12.5a1 1 0 0 1-1 .5h-11a1 1 0 0 1-1-.5L5 8Z M8.5 11V6.5a3.5 3.5 0 0 1 7 0V11" ukuran={20} /></span>
+                <span><Svg d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4c-1.5 0-3-.4-4.2-1.1L3 20l1.2-5.2A8.4 8.4 0 1 1 21 11.5Z" ukuran={20} /></span>
               </span>
               <span className="kartu-isi">
                 <b>{b.nama}</b>
