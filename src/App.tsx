@@ -5,28 +5,40 @@ type Layar = 'beranda' | 'video' | 'keranjang' | 'profil' | 'bayar'
 interface Nav { layar: Layar; cari: boolean; lembar: { id: string; pasar: string } | null; lapak: { pasar: string; beli: boolean } | null; chat: string | null; video: number }
 interface Item { kunci: string; bahan: Bahan; pasar: string; hargaPerKg: number; gram: number; catatan: string }
 
-const fotoPasar = (i: number) => `/video/hero-${i + 1}.jpg`
+const fotoPasar = (i: number) => `/video/hero-${i + 1}.webp`
 // Video demo bebas pakai (Pexels), satu konten satu tempat, label jujur.
-function VideoDemo({ src, poster, kelas, bolehMain = true }: { src: string; poster: string; kelas?: string; bolehMain?: boolean }) {
+function VideoDemo({ src, poster, kelas, bolehMain = true, utama = false }: { src: string; poster: string; kelas?: string; bolehMain?: boolean; utama?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null)
+  const terlihat = useRef(false)
   const [main, setMain] = useState(false)
+  const [muat, setMuat] = useState(false)
   useEffect(() => {
     const v = ref.current; if (!v) return
     v.muted = true; v.defaultMuted = true
     if (!bolehMain || kurangiGerak()) { v.pause(); return }
-    const putar = () => { v.muted = true; v.play().then(() => setMain(true)).catch(() => {}) }
+    const putar = () => { if (terlihat.current) { v.muted = true; v.play().then(() => setMain(true)).catch(() => {}) } }
+    // Video baru diunduh saat mendekati layar, main saat kelihatan,
+    // berhenti di luar layar. Poster tampil duluan.
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) putar(); else { v.pause(); setMain(false) }
-    }, { threshold: 0.2 })
+      terlihat.current = e.isIntersecting && e.intersectionRatio >= 0.2
+      if (e.isIntersecting) setMuat(true)
+      if (terlihat.current) putar(); else { v.pause(); setMain(false) }
+    }, { threshold: [0, 0.2], rootMargin: '120px' })
     io.observe(v)
     v.addEventListener('canplay', putar)
-    v.addEventListener('loadeddata', putar)
-    return () => { io.disconnect(); v.removeEventListener('canplay', putar); v.removeEventListener('loadeddata', putar) }
+    return () => { io.disconnect(); v.removeEventListener('canplay', putar) }
   }, [bolehMain, src])
+  useEffect(() => {
+    const v = ref.current
+    if (muat && v && terlihat.current && bolehMain && !kurangiGerak()) {
+      v.muted = true; v.play().then(() => setMain(true)).catch(() => {})
+    }
+  }, [muat, bolehMain])
   return (
     <span className={`video-bungkus ${kelas || ''}`}>
-      <img className="poster-video" src={poster} alt="" aria-hidden="true" />
-      <video ref={ref} className={main ? 'main' : ''} src={src} poster={poster} autoPlay muted loop playsInline preload="auto" aria-hidden="true"
+      <img className="poster-video" src={poster} alt="" aria-hidden="true"
+        loading={utama ? 'eager' : 'lazy'} fetchPriority={utama ? 'high' : 'auto'} decoding="async" />
+      <video ref={ref} className={main ? 'main' : ''} src={muat ? src : undefined} poster={poster} muted loop playsInline preload="none" aria-hidden="true"
         onPlaying={() => setMain(true)} onPause={() => setMain(false)} />
       <em className="label-video">video contoh</em>
     </span>
@@ -206,7 +218,7 @@ function Beranda({ katAktif, setKatAktif, onCari, onVideo, onBahan }: {
             {pasar.map((p, i) => (
               <button key={p} type="button" className="hero" aria-label={`Lihat video Pasar ${p}`}
                 onClick={() => onVideo(i)}>
-                <VideoDemo src={`/video/hero-${i + 1}.mp4`} poster={fotoPasar(i)} kelas="video-hero" />
+                <VideoDemo src={`/video/hero-${i + 1}.mp4`} poster={fotoPasar(i)} kelas="video-hero" utama={i === 0} />
                 <span className="hero-teks"><span className="hero-judul">Pasar {p}</span>
                 <span className="hero-sub">Jasa belanja lauk pasar Pontianak</span></span>
               </button>
@@ -222,9 +234,9 @@ function Beranda({ katAktif, setKatAktif, onCari, onVideo, onBahan }: {
             <button key={b.id} type="button" className="kartu-lapak"
               aria-label={`${b.nama}, Pasar ${pasar[i]}, lihat video`}
               onClick={() => onVideo(i)}>
-              <VideoDemo src={`/video/lapak-${i + 1}.mp4`} poster={`/video/lapak-${i + 1}.jpg`} kelas="video-lapak" />
+              <VideoDemo src={`/video/lapak-${i + 1}.mp4`} poster={`/video/lapak-${i + 1}.webp`} kelas="video-lapak" />
               <span className="reels-mini-atas">
-                <img src={`/video/lapak-${i + 1}.jpg`} alt="" />
+                <img src={`/video/lapak-${i + 1}.webp`} alt="" loading="lazy" decoding="async" />
                 <span>lapak.{pasar[i].toLowerCase().replaceAll(' ', '')}</span>
               </span>
               <span className="kartu-isi">
@@ -242,7 +254,7 @@ function Beranda({ katAktif, setKatAktif, onCari, onVideo, onBahan }: {
             <button key={k.nama} type="button" className={katAktif === k.nama ? 'aktif' : ''}
               aria-pressed={katAktif === k.nama} aria-label={`Kategori ${k.nama}`}
               onClick={() => pilihKat(k.nama)}>
-              <img src={k.foto} alt="" /><span>{k.nama}</span>
+              <img src={k.foto} alt="" loading="lazy" decoding="async" /><span>{k.nama}</span>
             </button>
           ))}
         </div>
@@ -298,7 +310,7 @@ function Video({ awal, onKembali, onChat, onLapak }: {
               if (t && Math.hypot(e.clientX - t.x, e.clientY - t.y) > 12) return
               onLapak(p, false)
             }}>
-            <VideoDemo src={`/video/aliran-${i + 1}.mp4`} poster={`/video/aliran-${i + 1}.jpg`} kelas="video-aliran" />
+            <VideoDemo src={`/video/aliran-${i + 1}.mp4`} poster={`/video/aliran-${i + 1}.webp`} kelas="video-aliran" />
             <div className="atas">
               <button type="button" className="kembali" aria-label="Kembali"
                 onClick={(e) => { e.stopPropagation(); onKembali() }}>
@@ -341,7 +353,7 @@ function LembarLapak({ pasar: p, beli, onTutup, onBahan }: {
           <button key={b.id} type="button" className="baris-lapak-bahan"
             aria-label={`${b.nama}, ${rupiah(hargaDi(b, p))} per kg di Pasar ${p}`}
             onClick={() => onBahan(b)}>
-            <img src={b.foto} alt="" />
+            <img src={b.foto} alt="" loading="lazy" decoding="async" />
             <span><b>{b.nama}</b><small>{b.kategori}</small></span>
             <strong>{rupiah(hargaDi(b, p))}/kg</strong>
           </button>
@@ -383,7 +395,7 @@ function Lembar({ bahan: b, pasarAwal, onTutup, onTambah }: {
           onPointerCancel={() => { y0.current = null; setGeser(0) }}>
           <div className="gagang" />
         </div>
-        <img className="panel-foto" src={b.foto} alt={b.nama} />
+        <img className="panel-foto" src={b.foto} alt={b.nama} decoding="async" />
         <h1>{b.nama}</h1>
         <div className="harga">{rupiah(harga)}/kg</div>
         <p className="sub">Pilih lapak, termahal ke termurah. Harga contoh, harga akhir dikonfirmasi penjual.</p>
@@ -478,14 +490,14 @@ function Cari({ onKembali, onBahan, onPasar }: {
         <h3>{q ? 'Bahan' : 'Rekomendasi bahan'}</h3>
         {hasilBahan.map((b) => (
           <button key={b.id} type="button" className="hasil" onClick={() => onBahan(b)}>
-            <img src={b.foto} alt="" /><b>{b.nama}</b><span>{rupiah(b.harga)}/kg</span>
+            <img src={b.foto} alt="" loading="lazy" decoding="async" /><b>{b.nama}</b><span>{rupiah(b.harga)}/kg</span>
           </button>
         ))}
         {hasilBahan.length === 0 && <p className="sub">Tidak ada bahan yang cocok.</p>}
         <h3>Pasar</h3>
         {hasilPasar.map(({ p, i }) => (
           <button key={p} type="button" className="hasil" onClick={() => onPasar(i)}>
-            <img src={fotoPasar(i)} alt="" /><b>Pasar {p}</b><span>Video</span>
+            <img src={fotoPasar(i)} alt="" loading="lazy" decoding="async" /><b>Pasar {p}</b><span>Video</span>
           </button>
         ))}
         {hasilPasar.length === 0 && <p className="sub">Tidak ada pasar yang cocok.</p>}
@@ -509,7 +521,7 @@ function Keranjang({ isi, total, onHapus, onBayar }: {
             <h3>Pasar {p}</h3>
             {isi.filter((x) => x.pasar === p).map((x) => (
               <div key={x.kunci} className="baris-keranjang">
-                <img src={x.bahan.foto} alt="" />
+                <img src={x.bahan.foto} alt="" loading="lazy" decoding="async" />
                 <div>
                   <b>{x.bahan.nama}</b>
                   <span>{berat(x.gram)} · contoh</span>
